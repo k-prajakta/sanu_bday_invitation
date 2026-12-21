@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Volume2, VolumeX, RotateCcw } from "lucide-react";
 import { EnvelopeOpening } from "@/components/scenes/EnvelopeOpening";
 import { SpiderManEntrance } from "@/components/scenes/SpiderManEntrance";
@@ -24,6 +24,82 @@ export function InvitationExperience() {
   const [isOpened, setIsOpened] = useState(false);
   const [isMusicOn, setIsMusicOn] = useState(false);
   const [replayKey, setReplayKey] = useState(0);
+  const autoScrollCancelledRef = useRef(false);
+
+  useEffect(() => {
+    if (!isOpened) return;
+
+    autoScrollCancelledRef.current = false;
+    const timeouts: number[] = [];
+    let rafId: number | null = null;
+
+    const cancelAutoScroll = () => {
+      autoScrollCancelledRef.current = true;
+      timeouts.forEach((id) => window.clearTimeout(id));
+      timeouts.length = 0;
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+
+    const smoothScrollToElement = (elementId: string, durationMs = 1350) => {
+      if (autoScrollCancelledRef.current) return;
+      const targetEl = document.getElementById(elementId);
+      if (!targetEl) return;
+
+      const startY = window.scrollY;
+      const targetY = targetEl.getBoundingClientRect().top + window.scrollY;
+      const distance = targetY - startY;
+      const startTime = performance.now();
+
+      const easeInOutCubic = (t: number) =>
+        t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+      const step = (now: number) => {
+        if (autoScrollCancelledRef.current) return;
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / durationMs, 1);
+        window.scrollTo(0, startY + distance * easeInOutCubic(progress));
+        if (progress < 1) {
+          rafId = window.requestAnimationFrame(step);
+        } else {
+          rafId = null;
+        }
+      };
+
+      rafId = window.requestAnimationFrame(step);
+    };
+
+    // Cinematic story sequence after opening the envelope
+    const sequence: Array<{ id: string; delayMs: number }> = [
+      { id: "scene-birthday-boy", delayMs: 3200 },
+      { id: "scene-turning-five", delayMs: 7400 },
+      { id: "scene-hero-photo", delayMs: 11600 },
+      { id: "scene-details", delayMs: 15200 },
+      { id: "scene-celebration", delayMs: 21200 },
+    ];
+
+    sequence.forEach(({ id, delayMs }) => {
+      const timerId = window.setTimeout(() => {
+        smoothScrollToElement(id);
+      }, delayMs);
+      timeouts.push(timerId);
+    });
+
+    // Stop auto-scroll immediately if the guest interacts manually
+    const onUserInteract = () => cancelAutoScroll();
+    window.addEventListener("wheel", onUserInteract, { passive: true });
+    window.addEventListener("touchstart", onUserInteract, { passive: true });
+    window.addEventListener("keydown", onUserInteract);
+
+    return () => {
+      cancelAutoScroll();
+      window.removeEventListener("wheel", onUserInteract);
+      window.removeEventListener("touchstart", onUserInteract);
+      window.removeEventListener("keydown", onUserInteract);
+    };
+  }, [isOpened, replayKey]);
 
   const handleOpenComplete = () => {
     setIsOpened(true);
