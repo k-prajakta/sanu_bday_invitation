@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: ogTitle,
     description: ogDescription,
-    images: [ogImage],
+    images: [`${siteUrl}/og-birthday-invitation.jpg`],
   },
 };
 
