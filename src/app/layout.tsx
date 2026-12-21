@@ -42,6 +42,7 @@ export const metadata: Metadata = {
     "Our Little Prince, Sanjeet Manish Kawale, is turning 5! Join us for a superhero birthday celebration!",
   openGraph: {
     type: "website",
+    url: siteUrl || "/",
     title: ogTitle,
     description: ogDescription,
     locale: "en_IN",
