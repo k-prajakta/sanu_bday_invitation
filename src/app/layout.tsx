@@ -48,9 +48,10 @@ export const metadata: Metadata = {
     locale: "en_IN",
     images: [
       {
-        url: ogImage,
+        url: `${siteUrl}/og-birthday-invitation.jpg`,
         width: 1200,
         height: 630,
+        type: "image/jpeg",
         alt: "Sanjeet Manish Kawale's 5th birthday superhero invitation.",
       },
     ],
