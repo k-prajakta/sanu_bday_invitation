@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" fill="none">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#E62429" />
+      <stop offset="55%" stop-color="#1046A3" />
+      <stop offset="100%" stop-color="#090D24" />
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7C2" />
+      <stop offset="50%" stop-color="#FFD700" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+    <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F6C39B" />
+      <stop offset="100%" stop-color="#E39D6F" />
+    </linearGradient>
+  </defs>
+
+  <!-- Cinematic Background -->
+  <rect width="400" height="460" rx="28" fill="url(#bgGlow)" />
+
+  <!-- Subtle Spider Web Behind Hero -->
+  <g stroke="rgba(255,255,255,0.18)" stroke-width="1.5">
+    <line x1="200" y1="210" x2="20" y2="20" />
+    <line x1="200" y1="210" x2="200" y2="0" />
+    <line x1="200" y1="210" x2="380" y2="20" />
+    <line x1="200" y1="210" x2="400" y2="210" />
+    <line x1="200" y1="210" x2="380" y2="420" />
+    <line x1="200" y1="210" x2="20" y2="420" />
+    <line x1="200" y1="210" x2="0" y2="210" />
+    <circle cx="200" cy="210" r="70" fill="none" />
+    <circle cx="200" cy="210" r="130" fill="none" />
+    <circle cx="200" cy="210" r="190" fill="none" />
+  </g>
+
+  <!-- Golden Halo Ring -->
+  <circle cx="200" cy="185" r="108" fill="rgba(255,215,0,0.12)" stroke="url(#goldGrad)" stroke-width="3" stroke-dasharray="10 6" />
+
+  <!-- Superhero Cape / Shoulders & Suit -->
+  <path d="M95 440 C100 325, 138 282, 200 282 C262 282, 300 325, 305 440 Z" fill="#1046A3" stroke="#09090B" stroke-width="5" />
+  <!-- Red Chest Panel -->
+  <path d="M138 292 C162 278, 238 278, 262 292 L248 415 L152 415 Z" fill="#E62429" stroke="#09090B" stroke-width="4.5" />
+  <!-- Suit Webbing Lines -->
+  <path d="M200 284 L200 415 M152 325 Q200 342 248 325 M154 365 Q200 382 246 365" stroke="rgba(9,9,11,0.45)" stroke-width="2" fill="none" />
+
+  <!-- Golden Spider Emblem on Chest -->
+  <ellipse cx="200" cy="348" rx="11" ry="15" fill="#09090B" stroke="#FFD700" stroke-width="2.5" />
+  <path d="M189 342 L172 328 M189 348 L170 348 M190 355 L174 370 M211 342 L228 328 M211 348 L230 348 M210 355 L226 370" stroke="#FFD700" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Neck -->
+  <rect x="180" y="248" width="40" height="40" rx="14" fill="url(#skinGrad)" stroke="#09090B" stroke-width="4" />
+
+  <!-- Ears -->
+  <circle cx="132" cy="188" r="16" fill="url(#skinGrad)" stroke="#09090B" stroke-width="4" />
+  <circle cx="268" cy="188" r="16" fill="url(#skinGrad)" stroke="#09090B" stroke-width="4" />
+
+  <!-- Head -->
+  <ellipse cx="200" cy="186" rx="68" ry="74" fill="url(#skinGrad)" stroke="#09090B" stroke-width="4.5" />
+
+  <!-- Cute Spiky Dark Hair -->
+  <path d="M132 172 C128 118, 165 92, 200 94 C238 92, 272 118, 268 172 C256 142, 240 132, 224 140 C216 122, 198 118, 184 134 C168 122, 146 138, 132 172 Z" fill="#1E1B18" stroke="#09090B" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Little Prince Golden Crown -->
+  <path d="M162 104 L170 68 L188 86 L200 60 L212 86 L230 68 L238 104 Z" fill="url(#goldGrad)" stroke="#09090B" stroke-width="3.5" stroke-linejoin="round" />
+  <circle cx="200" cy="88" r="5" fill="#E62429" />
+
+  <!-- Big Joyful Eyes -->
+  <ellipse cx="172" cy="184" rx="11" ry="13" fill="#1C1917" />
+  <circle cx="168" cy="179" r="4" fill="#FFFFFF" />
+  <ellipse cx="228" cy="184" rx="11" ry="13" fill="#1C1917" />
+  <circle cx="224" cy="179" r="4" fill="#FFFFFF" />
+
+  <!-- Rosy Cheeks -->
+  <ellipse cx="154" cy="206" rx="11" ry="6" fill="rgba(230,36,41,0.35)" />
+  <ellipse cx="246" cy="206" rx="11" ry="6" fill="rgba(230,36,41,0.35)" />
+
+  <!-- Big Happy Smile -->
+  <path d="M174 214 Q200 238 226 214" stroke="#09090B" stroke-width="4.5" stroke-linecap="round" fill="#FFFFFF" />
+
+  <!-- Floating Golden Sparks -->
+  <circle cx="72" cy="95" r="5" fill="#FFD700" />
+  <circle cx="332" cy="110" r="6" fill="#FFD700" />
+  <circle cx="62" cy="310" r="4" fill="#60A5FA" />
+  <circle cx="342" cy="330" r="5" fill="#FFD700" />
+</svg>
